@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme {
+  --color-baby-pink: #FFD6E7;
+  --color-soft-pink: #F8BBD0;
+  --color-lavender: #E6D9FF;
+  --color-cream: #FFF9F0;
+  --color-pastel-blue: #D9EDFF;
+  --color-rose: #F4A6B8;
+  --color-ink: #5C3D4A;
+  --color-ink-soft: #856170;
+
+  --font-script: "Pacifico", "Caveat", cursive;
+  --font-hand: "Caveat", cursive;
+  --font-playful: "Fredoka", "Nunito", sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background-color: var(--color-cream);
+    overflow-x: clip;
+    background-image:
+      radial-gradient(rgba(244, 166, 184, 0.22) 1.2px, transparent 1.2px),
+      radial-gradient(rgba(203, 180, 248, 0.2) 1.2px, transparent 1.2px),
+      linear-gradient(180deg, #FFF9F0 0%, #FFF2F7 48%, #F6F0FF 100%);
+    background-size: 32px 32px, 32px 32px, 100% 100%;
+    background-position: 0 0, 16px 16px, 0 0;
+  }
+}
+
+/* Scrapbook paper grain & ruled notebook pattern */
+.paper-texture {
+  background-color: #FFFDF9;
+  background-image:
+    radial-gradient(rgba(92, 61, 74, 0.03) 1px, transparent 0),
+    linear-gradient(135deg, rgba(255, 214, 231, 0.14) 0%, rgba(255, 249, 240, 0.4) 50%, rgba(230, 217, 255, 0.16) 100%);
+  background-size: 14px 14px, 100% 100%;
+}
+
+.lined-paper {
+  background-color: #FFFDF8;
+  background-image:
+    linear-gradient(90deg, transparent 36px, rgba(244, 166, 184, 0.35) 36px, rgba(244, 166, 184, 0.35) 38px, transparent 38px),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 31px,
+      rgba(217, 237, 255, 0.85) 31px,
+      rgba(217, 237, 255, 0.85) 32px
+    );
+}
+
+.washi-tape {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.38) 0px,
+    rgba(255, 255, 255, 0.38) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  box-shadow: 0 2px 6px rgba(92, 61, 74, 0.12);
+  backdrop-filter: blur(2px);
+}
+
+.polaroid-shadow {
+  box-shadow:
+    0 12px 30px -10px rgba(92, 61, 74, 0.18),
+    0 4px 10px -2px rgba(244, 166, 184, 0.25),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+.scrapbook-card-shadow {
+  box-shadow:
+    0 10px 26px -12px rgba(92, 61, 74, 0.16),
+    0 2px 0 0 rgba(255, 255, 255, 0.7) inset;
+}
+
+.soft-btn-shadow {
+  box-shadow:
+    0 8px 20px -6px rgba(244, 166, 184, 0.65),
+    0 3px 0 #E0829B;
+}
+
+.soft-btn-shadow:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 4px 12px -4px rgba(244, 166, 184, 0.6),
+    0 1px 0 #E0829B;
+}
+
+/* Die-cut vinyl scrapbook sticker edge */
+.meme-sticker {
+  filter:
+    drop-shadow(2px 0 0 #FFFFFF)
+    drop-shadow(-2px 0 0 #FFFFFF)
+    drop-shadow(0 2px 0 #FFFFFF)
+    drop-shadow(0 -2px 0 #FFFFFF)
+    drop-shadow(0 8px 14px rgba(92, 61, 74, 0.22));
+  user-select: none;
+}
+
+/* Smooth corner meme fade so straight bottom photo crops blend cleanly */
+.meme-corner-sticker {
+  filter:
+    drop-shadow(3px 0 0 rgba(255, 255, 255, 0.95))
+    drop-shadow(-3px 0 0 rgba(255, 255, 255, 0.95))
+    drop-shadow(0 3px 0 rgba(255, 255, 255, 0.95))
+    drop-shadow(0 -3px 0 rgba(255, 255, 255, 0.95))
+    drop-shadow(0 12px 22px rgba(92, 61, 74, 0.22));
+  user-select: none;
+}
+
+.meme-bottom-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+}
+
+/* Lightweight CSS animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2.5deg); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(8px) rotate(-3deg); }
+}
+
+@keyframes swayGentle {
+  0%, 100% { transform: rotate(-3deg) translateY(0px); }
+  50% { transform: rotate(3deg) translateY(-6px); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+@keyframes flameFlicker {
+  0%, 100% { transform: translateX(-50%) scaleY(1) scaleX(1) rotate(-2deg); }
+  25% { transform: translateX(-50%) scaleY(1.08) scaleX(0.95) rotate(2deg); }
+  50% { transform: translateX(-50%) scaleY(0.94) scaleX(1.04) rotate(-1deg); }
+  75% { transform: translateX(-50%) scaleY(1.05) scaleX(0.97) rotate(1.5deg); }
+}
+
+@keyframes eqBar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 6.4s ease-in-out infinite;
+}
+
+.animate-sway-gentle {
+  animation: swayGentle 4.8s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 3.1s ease-in-out infinite;
+}
+
+.animate-flame {
+  animation: flameFlicker 1.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-eq-1 { animation: eqBar 0.7s ease-in-out infinite; }
+.animate-eq-2 { animation: eqBar 0.9s ease-in-out infinite 0.15s; }
+.animate-eq-3 { animation: eqBar 0.6s ease-in-out infinite 0.3s; }
+
+/* Torn paper scalloped bottom helper */
+.notebook-edge {
+  border-radius: 2px;
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-sway-gentle,
+  .animate-twinkle,
+  .animate-flame,
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3 {
+    animation: none !important;
+  }
+}
